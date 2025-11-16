@@ -177,8 +177,9 @@ const fetchYieldList = async (
     const { data, source } = await stakeKitClient.get<unknown>('/yields', params, {
       requestId
     });
+
     const parsed = stakeKitYieldListResponseSchema.parse(data);
-    const deduped = dedupeById(parsed.data);
+    const deduped = dedupeById(parsed.items);
     return {
       raw: deduped,
       summaries: buildYieldSummaries(deduped),

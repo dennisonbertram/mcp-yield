@@ -150,7 +150,11 @@ export const stakeKitYieldSchema = z
 
 export const stakeKitYieldListResponseSchema = z
   .object({
-    data: z.array(stakeKitYieldSchema),
+    // Support both API formats:
+    // - api.yield.xyz/v1 returns {items: [...]}
+    // - api.stakek.it/v2 returns {data: [...]}
+    items: z.array(stakeKitYieldSchema).optional(),
+    data: z.array(stakeKitYieldSchema).optional(),
     limit: z.number().optional(),
     page: z.number().optional(),
     offset: z.number().optional(),
@@ -160,7 +164,19 @@ export const stakeKitYieldListResponseSchema = z
     nextCursor: z.string().optional(),
     cursor: z.string().optional()
   })
-  .passthrough();
+  .passthrough()
+  .transform((obj) => ({
+    // Normalize to 'items' field regardless of source API
+    items: obj.items ?? obj.data ?? [],
+    limit: obj.limit,
+    page: obj.page,
+    offset: obj.offset,
+    hasNextPage: obj.hasNextPage,
+    totalCount: obj.totalCount,
+    total: obj.total,
+    nextCursor: obj.nextCursor,
+    cursor: obj.cursor
+  }));
 
 export type RewardComponent = z.infer<typeof rewardComponentSchema>;
 export type StakeKitYield = z.infer<typeof stakeKitYieldSchema>;
