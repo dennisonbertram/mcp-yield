@@ -1,3 +1,12 @@
+---
+title: Fix StakeKit Schema Mismatch Development Plan
+category: plan
+date: 2024-10-18
+status: completed
+authors: Claude + Dennison
+tags: [plan, schema, stakekit, api, bugfix]
+---
+
 # Fix StakeKit Schema Mismatch Development Plan
 
 ## Task Details
