@@ -1,3 +1,12 @@
+---
+title: MCP Yield Server – Project Overview
+category: architecture
+date: 2024-10-18
+status: active
+authors: Claude + Dennison
+tags: [architecture, overview, mcp, defi, yield]
+---
+
 # MCP Yield Server – Project Overview
 
 ## Purpose
